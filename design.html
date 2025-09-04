@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>HAPPY ONAM</title>
+<style>
+  body {
+    background: #f8f4e3;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+    color: #c96f37;
+  }
+  h1 {
+    margin-bottom: 20px;
+  }
+  canvas {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 6px 24px rgba(189, 162, 79, 0.3);
+  }
+</style>
+</head>
+<body>
+  <h1>HAPPY ONAM</h1>
+  <canvas id="pookalam" width="700" height="700"></canvas>
+
+  <script>
+    const canvas = document.getElementById('pookalam');
+    const ctx = canvas.getContext('2d');
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+
+    // Draw filled circle utility
+    function drawCircle(x, y, r, fill) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    // Draw triangle from three points
+    function drawTriangle(p1, p2, p3, fill) {
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.lineTo(p3.x, p3.y);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    // Draw diamond shape centered at (x,y) with width and height
+    function drawDiamond(x, y, w, h, fill) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - h/2);
+      ctx.lineTo(x + w/2, y);
+      ctx.lineTo(x, y + h/2);
+      ctx.lineTo(x - w/2, y);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    // Colors inspired by traditional flowers
+    const marigoldOrange = '#eb7d34';
+    const marigoldYellow = '#f6d258';
+    const roseRed = '#d9444c';
+    const jasmineWhite = '#fff';
+    const leafGreen = '#40916c';
+    const purpleAccent = '#6a4c93';
+
+    // Concentric rings base for Pookalam
+    const rings = [
+      { radius: 280, color: marigoldOrange },
+      { radius: 230, color: roseRed },
+      { radius: 180, color: marigoldOrange },
+      { radius: 140, color: jasmineWhite },
+      { radius: 100, color: leafGreen },
+      { radius: 60,  color: marigoldYellow }
+    ];
+
+    rings.forEach(r => drawCircle(cx, cy, r.radius, r.color));
+
+    // Number of triangles on outer rings
+    const triangleCount = 16;
+
+    // Purple triangles on outermost ring (symbolic petals)
+    for (let i = 0; i < triangleCount; i++) {
+      const angle = (2 * Math.PI / triangleCount) * i;
+      let rOuter = 290, rInner = 240;
+      const p1 = { x: cx + rOuter * Math.cos(angle), y: cy + rOuter * Math.sin(angle) };
+      const p2 = { x: cx + rInner * Math.cos(angle + 0.13), y: cy + rInner * Math.sin(angle + 0.13) };
+      const p3 = { x: cx + rInner * Math.cos(angle - 0.13), y: cy + rInner * Math.sin(angle - 0.13) };
+      drawTriangle(p1, p2, p3, purpleAccent);
+    }
+
+    // Yellow triangles alternating on next outer ring for contrast
+    for (let i = 0; i < triangleCount; i++) {
+      const angle = (2 * Math.PI / triangleCount) * i + Math.PI / triangleCount;
+      let rOuter = 310, rInner = 260;
+      const p1 = { x: cx + rOuter * Math.cos(angle), y: cy + rOuter * Math.sin(angle) };
+      const p2 = { x: cx + rInner * Math.cos(angle + 0.11), y: cy + rInner * Math.sin(angle + 0.11) };
+      const p3 = { x: cx + rInner * Math.cos(angle - 0.11), y: cy + rInner * Math.sin(angle - 0.11) };
+      drawTriangle(p1, p2, p3, marigoldYellow);
+    }
+
+    // Diamonds on white ring alternating colors for symmetry
+    const diamondCount = 30;
+    for (let i = 0; i < diamondCount; i++) {
+      const angle = (2 * Math.PI / diamondCount) * i;
+      const rDiam = 150;
+      const x = cx + rDiam * Math.cos(angle);
+      const y = cy + rDiam * Math.sin(angle);
+      const fillColor = (i % 2 === 0) ? jasmineWhite : purpleAccent;
+      drawDiamond(x, y, 20, 35, fillColor);
+    }
+
+    // Center floral circles representing lotus core
+    drawCircle(cx, cy, 65, marigoldYellow);
+    drawCircle(cx, cy, 45, roseRed);
+    drawCircle(cx, cy, 25, jasmineWhite);
+    drawCircle(cx, cy, 10, leafGreen);
+
+    // Dot circle around center for added detail
+    const dotCount = 12;
+    const dotRadius = 6;
+    const dotDist = 70;
+    for (let i = 0; i < dotCount; i++) {
+      const angle = (2 * Math.PI / dotCount) * i;
+      const x = cx + dotDist * Math.cos(angle);
+      const y = cy + dotDist * Math.sin(angle);
+      drawCircle(x, y, dotRadius, purpleAccent);
+    }
+
+  </script>
+</body>
+</html>
